@@ -1,0 +1,7 @@
+{
+  "m7.fake-release-agent": {
+    "kind": "agent",
+    "entry": "fake_release_agent.py",
+    "models": ["fixture"]
+  }
+}

@@ -1,0 +1,29 @@
+Chromium stderr (tail):
+
+DevTools listening on ws://127.0.0.1:45025/devtools/browser/5e9884a4-443a-4591-994f-bb397c0bea4b
+[13659:13659:1207/070213.281030:ERROR:content/common/zygote/zygote_communication_linux.cc:318] Failed to send GetTerminationStatus message to zygote: Broken pipe (32)
+[13659:13659:1207/070213.304379:ERROR:content/common/zygote/zygote_communication_linux.cc:318] Failed to send GetTerminationStatus message to zygote: Broken pipe (32)
+
+file:///home/henrique/Downloads/Dark_Factory_Foundation_Kit/factory-core-prototype/verification/browser.mjs:105
+  throw Error("Timed out: " + why);
+        ^
+
+Error: Timed out: Chromium startup
+    at until (file:///home/henrique/Downloads/Dark_Factory_Foundation_Kit/factory-core-prototype/verification/browser.mjs:105:9)
+    at async file:///home/henrique/Downloads/Dark_Factory_Foundation_Kit/factory-core-prototype/verification/browser.mjs:111:16
+
+Node.js v22.22.1
+Traceback (most recent call last):
+  File "/home/henrique/Downloads/Dark_Factory_Foundation_Kit/factory-core-prototype/verification/run.py", line 114, in <module>
+    browser()
+    ~~~~~~~^^
+  File "/home/henrique/Downloads/Dark_Factory_Foundation_Kit/factory-core-prototype/verification/run.py", line 85, in browser
+    check("node", "verification/browser.mjs", url[0], sys.executable)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/henrique/Downloads/Dark_Factory_Foundation_Kit/factory-core-prototype/verification/run.py", line 26, in check
+    subprocess.run(args, cwd=ROOT, check=True, env=env)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '('node', 'verification/browser.mjs', 'http://127.0.0.1:45897', '/home/henrique/Downloads/Dark_Factory_Foundation_Kit/factory-core-prototype/.venv/bin/python')' returned non-zero exit status 1.

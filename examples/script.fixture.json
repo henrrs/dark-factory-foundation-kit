@@ -1,0 +1,8 @@
+{
+  "inputs": {
+    "coverage": 87
+  },
+  "parameters": {
+    "minimum_coverage": 80
+  }
+}

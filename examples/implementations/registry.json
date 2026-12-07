@@ -1,0 +1,28 @@
+{
+  "lab.run-tests": {
+    "kind": "script",
+    "entry": "run_tests.py",
+    "logs": ["Report written", "Trusted fixture completed"]
+  },
+  "lab.inspect-markdown": {
+    "kind": "script",
+    "entry": "inspect_markdown.py",
+    "logs": ["Report written", "Trusted fixture completed"]
+  },
+  "lab.fake-agent": {
+    "kind": "agent",
+    "entry": "fake_agent.py",
+    "models": ["fixture"]
+  },
+  "local.model": {
+    "kind": "agent",
+    "entry": "local_model.py"
+  },
+  "m8.reference-agent": {
+    "kind": "agent",
+    "entry": "reference_agent.py",
+    "models": ["fixture"],
+    "logs": [],
+    "options": {"mock": true}
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "inputs": {
+    "station": "Central",
+    "lift_available": false,
+    "bulletin_id": "line-2/238",
+    "revision": "r3"
+  },
+  "parameters": {}
+}

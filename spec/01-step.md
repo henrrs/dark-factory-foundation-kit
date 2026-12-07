@@ -1,0 +1,51 @@
+# 01 — Step specification
+
+Normative vocabulary: MUST/MUST NOT = mandatory in the specified profile; SHOULD = default unless rationale is recorded. This document describes the intended domain, not a proof or current implementation. The lab scope is defined in README and acceptance.md.
+
+## S01 — Fundamental unit
+
+A Step is an encapsulated, independently testable unit of transformation with explicit interfaces, assumptions, behavior, results and guarantees. Atomicity means one logical activation and one authoritative terminal commit, not instant execution, ACID over external systems, or absence of internal work. Steps can wait or produce nondeterministic but valid results. Analogy: a supervised transformation cell; mathematical semantics are defined separately.
+
+- `StepDefinition`: immutable versioned identity, metadata, contract, implementation, bindings, requirements, effects, permissions, default policy. Definition never contains runtime status.
+- `StepInstance`: occurrence of a definition in a composition; has node ID, exact definition ref, resolved parameters, allowed policy overrides. Same definition can occur many times.
+- `StepExecution`: one logical activation of an instance; stable ID, activation key, parent run/plan revision, resolved immutable inputs and parameters, manifest, status, result, error, checkpoint, timestamps, attempts.
+- `StepAttempt`: one authorized computational segment/attempt; attempt ID, execution ID, ordinal, lease generation, worker ref, deadlines, heartbeat and metrics. Resume after durable waiting can use a fresh segment ID without consuming retry budget; a retry increments retry count. Each loop iteration is a new logical execution, not a retry. Rerun creates a fresh execution, replay reconstructs history without repeating effects.
+- `ComponentIdentity`, `ComponentMetadata`, `ComponentContract` are composed by StepDefinition and WorkflowDefinition, not a superclass. `ComponentRef` is exact id/version/digest.
+- Metadata: name, description, category, owner, tags, documentation, icon; capabilities provide discoverable semantic skills. Actual measured cost/quality belongs to execution/aggregate metrics. Layout belongs to composition presentation. Claims in metadata are not proof.
+
+## S02 — Contract and ports
+
+Public data interface is JSON (not necessarily files). Zero or more named input and output ports, typed parameters, business result variants; control and telemetry interfaces supplied by runtime, not user-defined business ports. No next/previous step references inside definitions. A port describes semantic type (versioned when meaningful), representation (`value`, `artifact`, `reference`), physical content format/media type where relevant, cardinality (single or explicitly collection-valued), required flag, schema and constraints. Name unique within direction. Parameter is configuration resolved once per logical execution; data varying per activation is input. Defaults validated; missing differs from null; schema explicitly permits null if wanted. No implicit merge/coercion.
+
+- Value: JSON primitive/object/array; bounded inline size. `ArtifactRef`: JSON descriptor with immutable ID, semantic type, media type, filename, size, hash; persisted bytes outside envelope. Artifact collection: array of refs or directory manifest. Reference: typed locator such as repository+commit, PR ID, image digest, workspace revision; mutable resource refs must specify access/revision semantics. No secrets in any envelope. JSON is transport, not automatic semantic compatibility.
+- Contract `results`: discriminated business results, with required outputs and postconditions per result. Default `COMPLETED` allowed. Common required outputs apply to every successful result; variant requirements augment them. Failed/cancelled/skipped do not publish normal business outputs; error and diagnostic artifacts are separate. Negative business decisions can be technical success. Example FEASIBLE → spec; NEEDS_CLARIFICATION → questions; BLOCKED → blocker report. Unknown result, missing required output, undeclared output or invalid value is a contract failure.
+- Type/schema validation both at definition publication and run time. Start with exact semantic type/version/representation/format compatibility; complex schema implication is not promised. Require explicit transformer or registered, tested compatibility rule. Validate direction, bindings, mandatory parameters, defaults, result ports and duplicate names. Constraints can include UTF-8, maximum bytes, nonempty, required Markdown headings; extension alone proves nothing.
+
+## S03 — Implementation and bindings
+
+Step = contract + bindings + implementation, with identity and operational declarations. Use a discriminated union of implementation specs and registry of executor strategies (structural interface/protocol, no inheritance required). `execute(context) -> Completed | Waiting | Failed`; resumable strategies implement `resume(context, validated_signal)`; optional cancellation/reconciliation capabilities via separate protocols. Runtime owns state machine and commit. Executor cannot select successors or grant permissions. Four core strategies:
+
+| Strategy | Author supplies | Runtime adapts |
+|---|---|---|
+| script | trusted script/command/image or lab registry reference | language-neutral JSON inputs/params, captures stdout/stderr, reads structured outputs and files, interprets exit code with contract |
+| agent | registered agent, prompt, model/profile, skills/tools | inject contract-derived input/output instructions; runs isolated; structured output, file collectors and independently computed Git diff/evidence; never trust narrative |
+| human | assignee/role, instructions and response schema/form | creates idempotent durable task, returns Waiting, releases compute, validates identity/response, resumes |
+| gate | restricted expressions/rules, declared results | evaluate safe bounded expressions (CEL-like, no arbitrary eval), emit decision and evidence |
+
+Deterministic here means programmed rather than delegating to LLM/human; external reads can still vary. Gate is a work component producing decision; gateway is structural routing/fork/join. New implementation type can add a schema and executor without changing component identity model. One component package may contain step.json, prompt, script, schemas, fixtures and tests. Executor registry and general binders are reusable.
+
+Input bindings materialize public data into private execution environment (`file`, `json_file`, `directory`, `value`, prompt context). Output bindings collect (`file`, `json_file`, `structured_response`, `form_response`, `git_diff`, `expression`, `value`). Support safe defaults; explicitly specify mapping when ambiguous. Path is local to attempt, never a public port. Validate paths (no escapes/symlinks), size, format and content. Store output artifact immutably; verify hash when materialized. Capture actual artifact/commit rather than a fabricated reference. Gate expressions and human form fields derive from declared types. Contract-derived prompt directions are generated, separate from author intent. Bindings are not data connections.
+
+## S04 — Assumptions, guarantees and evidence
+
+Activation requires available mandatory inputs + satisfied control + validated contract/preconditions + reserved resources + authority. Temporary unavailability waits; definitively invalid precondition yields structured error. Predicates refer only to declared inputs/parameters/evidence/resources; no ambient global context. `preconditions`, `postconditions` (per result), `invariants`, `effects`, `permissions`, `requirements` describe semantic and operational boundaries. A predicate must declare how it is evaluated; unsupported predicates are not silently assumed true. Author may describe intentions separately, never treated as enforced rules. Strong guarantees require actual evidence, not descriptions.
+
+Assume–guarantee: composition requires upstream guarantees plus other inputs/environment assumptions to imply downstream assumptions. Example valid spec is not an approved spec; require approval evidence bound to spec digest. Postconditions are checked before commit; invariants must be preserved throughout execution by isolation and enforcement, not just post hoc checks. Evidence includes schema validation, actual artifacts, independent tests, checksums, tool receipts and provenance. Evidence is tied to exact input/output revisions; agent assertion alone is not independent evidence. Separate status, business result and evidence. Hoare-style partial correctness does not imply termination. Agent nondeterminism is represented as a set of possible allowed outcomes.
+
+## S05 — Operational declarations
+
+Effects declare read/write/create/delete on resources, recovery class PURE/READ_ONLY/IDEMPOTENT/RECONCILABLE/NON_IDEMPOTENT and optional reconciliation/compensation. A compensation is another ordinary step; no automatic rollback claim. Requirements declare execution environment, image digest, resources, workspace access and isolation, optional worker affinity. Permissions request tool/network/secret/resource scopes; effective authorization is intersection with organizational policy. Definition can never self-grant. Default execution policy includes retry, timeout, heartbeat, waiting, progress, termination, budgets; instance overrides are bounded by policy. See 02.
+
+## S06 — Invariants and tests
+
+S-I1 identity/version immutable; S-I2 no undeclared business input or output; S-I3 no activation without satisfied conditions and authorization; S-I4 one terminal commit, no terminal resurrection; S-I5 success requires valid result+outputs+postconditions; S-I6 immutable inputs and artifacts, evidence bound to revisions; S-I7 allowed effects only, resource exclusivity; S-I8 stale attempt cannot commit; S-I9 no dependency on successor or worker identity; S-I10 observable, traceable execution. Distinguish definition validation, parameter validation, connectivity, behavioral and runtime tests. Use isolated fixtures, explicit expected result and evidence, independent tests for agent quality. The lab proves only tested/enforced subset.

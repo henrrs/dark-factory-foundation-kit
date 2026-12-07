@@ -1,0 +1,19 @@
+# 06 — Step Studio UX specification
+
+Goal: creating a new component is as simple as defining a typed interface, selecting strategy and configuring behavior. The UI is schema-driven and teaches the transformation-cell model; it must not expose Petri-net internals as a requirement to create a step.
+
+## Layout
+
+Desktop three regions: left catalog/templates; central stage with visual transformation cell and typed input/output sockets; right inspector with editor and validation. Bottom/test tab shows execution state timeline, input fixture, result JSON, logs, metrics, lease status and artifacts. Responsive collapse on narrow screens; keyboard navigation and labels. Neutral dark graphite canvas, subtle dot grid, thin borders, compact hierarchy; consistent teal inputs, violet outputs/agent, amber control/lease, blue telemetry; green/red only for meaningful success/error. Do not use color alone. Port labels include name + type + representation/format. Use SVGs in ui/ as conceptual references (not screenshots from chat). In preview the runtime envelope is distinguishable from static component. Show control and telemetry ports implicit, no editable successor links.
+
+## Authoring modes
+
+Catalog: search by name, category, type, tags, version; create from blank or four templates; duplicate version as draft. Inspector tabs: Identity & metadata; Contract (add/edit/delete inputs/outputs/params/result variants, schema, constraints, pre/postconditions); Implementation (conditional form per strategy, binding source/target); Policy (heartbeat, timeout, retry, permissions/resources/effects); JSON (canonical source, import/export, syntax/contract validation). Forms and JSON round trip without hidden fields. Diagram updates from the same state, no duplicate model. Invalid draft may be saved but cannot publish/run until validated; publication immutable by version, changes require new version. Validation reports exact field paths and actionable errors. No fake security guarantee.
+
+## Step Test Lab
+
+Separate fixture from definition. Generate example inputs from contract where feasible; user edits JSON and parameters; bind actual artifact references or create fixture artifact. Run isolated instance with unique execution ID; normal run uses actual local lab adapters (fake agent clearly marked); optional fault scenarios using fake clock: missing output, retry, heartbeat loss, cancellation, stale event, invalid signal. Human step exposes durable task with decision/feedback form; WAITING shows no live process and wait deadline; resume validates response. Gate can inspect rule inputs/evidence; script shows exit/stdout/stderr; agent shows prompt preview (redacted), artifact generated, token metrics only if measured. Output inspector shows universal JSON terminal result, status vs business result, artifacts preview/download, validation and evidence. Separate logs, metrics, lifecycle events; correlate execution and attempts; push updates/reconnect. Show attempt count, progress optional, lease remaining, hard deadline, cancellation controls and recovery disposition. Do not imply manual simulator timer is live runtime.
+
+## Reference UI
+
+`ui/step-studio.html` is a working browser demonstration of the desired interaction, not a production editor. It uses templates, a JSON editor, port visualization, sample JSON inputs, four simulated strategy outputs, manual lease expiration/retry, human form, artifact preview and local storage/export. It intentionally does not execute user code or real agents, authenticate, persist durable runtime state, enforce actual leases, evaluate arbitrary expressions or perform full JSON Schema validation. Codex must implement typed backend and actual contract-driven forms according to this specification; reuse visual language but not mock semantics as authoritative.

@@ -1,0 +1,9 @@
+file:///home/henrique/Downloads/Dark_Factory_Foundation_Kit/factory-core-prototype/verification/browser.mjs:93
+    if (childExit) throw Error("Chromium exited: " + JSON.stringify(childExit));
+                         ^
+
+Error: Chromium exited: {"code":1,"signal":null}
+    at until (file:///home/henrique/Downloads/Dark_Factory_Foundation_Kit/factory-core-prototype/verification/browser.mjs:93:26)
+    at async file:///home/henrique/Downloads/Dark_Factory_Foundation_Kit/factory-core-prototype/verification/browser.mjs:104:16
+
+Node.js v22.22.1

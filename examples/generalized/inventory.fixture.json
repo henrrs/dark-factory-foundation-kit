@@ -1,0 +1,12 @@
+{
+  "inputs": {
+    "sku": "LINK-20",
+    "observed": {
+      "LINK-20": 6,
+      "LINK-30": 2
+    }
+  },
+  "parameters": {
+    "expected": 9
+  }
+}

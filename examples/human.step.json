@@ -1,0 +1,91 @@
+{
+  "id": "governance.approve-plan",
+  "version": "1.1.0",
+  "metadata": {
+    "name": "Approve Plan",
+    "description": "Wait for a human decision on an execution plan.",
+    "category": "software-engineering",
+    "owner": "factory-lab",
+    "tags": [
+      "human",
+      "lab"
+    ],
+    "capabilities": [
+      "governance.approve-plan"
+    ]
+  },
+  "contract": {
+    "inputs": {
+      "plan": {
+        "type": "ExecutionPlan@1",
+        "representation": "value",
+        "format": "json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "outputs": {
+      "feedback": {
+        "type": "Feedback@1",
+        "representation": "value",
+        "format": "json",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "parameters": {},
+    "results": {
+      "APPROVED": {
+        "required_outputs": [
+          "feedback"
+        ]
+      },
+      "REJECTED": {
+        "required_outputs": [
+          "feedback"
+        ]
+      }
+    },
+    "preconditions": [],
+    "invariants": []
+  },
+  "implementation": {
+    "type": "human",
+    "assignee": "repository-owner",
+    "instructions": "Review the execution plan and approve or reject it."
+  },
+  "bindings": {
+    "inputs": {},
+    "outputs": {
+      "feedback": {
+        "source": "form_response",
+        "field": "feedback"
+      }
+    }
+  },
+  "requirements": {},
+  "effects": [],
+  "permissions": {},
+  "policy": {
+    "heartbeat_interval_s": 10,
+    "heartbeat_timeout_s": 30,
+    "progress_timeout_s": null,
+    "attempt_timeout_s": 1800,
+    "execution_timeout_s": 604800,
+    "max_attempts": 3,
+    "graceful_timeout_s": 15,
+    "wait_timeout_s": 259200
+  }
+}

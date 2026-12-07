@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101419" />
+    <title>Step Studio · Dark Factory</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script src="/studio.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true">◈</span
+        ><strong>Dark Factory</strong><span class="slash">/</span>
+        <h1>Step Studio</h1>
+      </div>
+      <div class="actions">
+        <span class="connection" id="connection" role="status">Connecting</span
+        ><button id="import">Import definition</button
+        ><input
+          type="file"
+          id="file"
+          accept=".json,.dfstep,application/json,application/zip"
+          hidden
+        /><button id="export">Export definition ↓</button>
+      </div>
+    </header>
+    <nav class="workspace-nav" aria-label="Component workspace">
+      <button id="viewBuild" aria-pressed="true">Build</button>
+      <button id="viewTest" aria-pressed="false">Test</button>
+      <button id="viewVersions" aria-pressed="false">Versions</button>
+      <button id="toggleCatalog" aria-pressed="false">Hide catalog</button>
+      <button id="toggleAnatomy" aria-pressed="false">Hide anatomy</button>
+      <span id="workspaceState" class="muted">Local component</span>
+    </nav>
+    <div class="workspace">
+      <aside class="catalog-panel">
+        <div class="section-head">
+          <h2>Component catalog</h2>
+          <span id="count" class="count"></span>
+        </div>
+        <label class="search"
+          ><span aria-hidden="true">⌕</span
+          ><input
+            id="search"
+            type="search"
+            placeholder="Search components"
+            aria-label="Search components" /></label
+        ><label class="filter"
+          ><select id="filter" aria-label="Filter strategy">
+            <option value="">All strategies</option>
+            <option value="script">Deterministic</option>
+            <option value="agent">Agentic</option>
+            <option value="human">Human</option>
+            <option value="gate">Gate</option>
+          </select></label
+        >
+        <nav id="catalog" aria-label="Published components"></nav>
+        <div class="create">
+          <label for="starter">Create component</label
+          ><select id="starter">
+            <option value="agent">Agent Builder · registered agent</option>
+            <option value="code">Code Builder · Python source</option>
+            <option value="script">Use a registered script</option>
+            <option value="human">Interaction Builder · durable form</option>
+            <option value="gate">Decision Builder · rule component</option>
+            <option value="blank">Blank Decision Builder</option></select
+          ><button id="create">＋ Create draft</button>
+        </div>
+        <div class="history">
+          <h2>Recent executions</h2>
+          <div id="history"></div>
+        </div>
+        <details class="diagrams">
+          <summary>Architecture diagrams</summary>
+          <a href="/step-anatomy.svg" target="_blank">Step anatomy ↗</a
+          ><a href="/execution-protocol.svg" target="_blank"
+            >Execution protocol ↗</a
+          ><a href="/composition.svg" target="_blank"
+            >Composition reference ↗</a
+          >
+        </details>
+      </aside>
+      <main>
+        <section class="canvas-section">
+          <div class="canvas-head">
+            <div>
+              <span class="kicker">Component canvas</span>
+              <h2 id="title">Step anatomy</h2>
+              <code id="identity"></code>
+            </div>
+            <div><span class="badge" id="publication">Draft</span></div>
+          </div>
+          <div class="canvas">
+            <div class="machine">
+              <div class="portbank">
+                <h3>Input ports</h3>
+                <div id="inputs"></div>
+              </div>
+              <article class="cell">
+                <div class="cell-top">
+                  <span id="cellGlyph" class="glyph">◇</span
+                  ><span>Step definition</span>
+                </div>
+                <h3 id="cellName"></h3>
+                <div class="layer">
+                  <span>Contract</span><small id="contractInfo"></small>
+                </div>
+                <div class="layer implementation">
+                  <span>Implementation</span><small id="implementation"></small>
+                </div>
+                <div class="layer">
+                  <span>Parameters</span><small id="parameters"></small>
+                </div>
+                <div class="interface control">
+                  ◇ Control <span id="cellState">Idle</span>
+                </div>
+                <div class="interface telemetry">
+                  ⌁ Telemetry <span>Push stream</span>
+                </div>
+              </article>
+              <div class="portbank out">
+                <h3>Output ports</h3>
+                <div id="outputs"></div>
+                <div class="control-bank">
+                  <h3>Control exits</h3>
+                  <div id="controlExits"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="lab">
+          <div class="section-head">
+            <div>
+              <span class="kicker">Isolated execution</span>
+              <h2>Step Test Lab</h2>
+            </div>
+            <div class="actions">
+              <span id="runStatus" class="badge">IDLE</span
+              ><button class="primary" id="run" disabled>▷ Run step</button
+              ><button id="cancel" disabled>Cancel</button>
+            </div>
+          </div>
+          <div class="lab-controls">
+            <div>
+              <h3>Test inputs</h3>
+              <div id="fixtureForm" class="fixture-form"></div>
+              <label id="expectedOutputLabel" hidden>Expected result output <input id="expectedOutput"></label>
+            </div>
+            <div>
+              <details class="raw-fixture">
+                <summary>Advanced · raw fixture JSON</summary>
+                <label>Test fixture<textarea
+                id="fixture"
+                rows="6"
+                spellcheck="false"
+              ></textarea>
+                </label>
+              </details>
+              <label
+                >Execution scenario<select id="scenario">
+                  <option value="normal">Normal execution</option>
+                  <option value="missing_output">Fault · missing output</option>
+                  <option value="retry_once">Fault · transient failure</option>
+                  <option value="heartbeat_loss">
+                    Fault · heartbeat loss once
+                  </option>
+                  <option value="no_progress">
+                    Fault · heartbeat without progress
+                  </option>
+                  <option value="hang">Fault · hung process tree</option>
+                  <option value="script_error">
+                    Fault · script exits with error
+                  </option>
+                  <option value="unknown_effect">
+                    Fault · lost local effect receipt
+                  </option>
+                </select></label
+              >
+              <p id="scenarioHelp" class="muted"></p>
+              <p id="runMessage" role="status"></p>
+            </div>
+          </div>
+          <div id="gateCases" class="gate-cases" hidden></div>
+          <div id="human" hidden>
+            <h3>Human review</h3>
+            <p id="instructions"></p>
+            <div id="humanFields"></div>
+            <details><summary>Advanced response JSON</summary>
+              <label>Response fields<textarea id="responseFields" rows="3"></textarea></label>
+            </details>
+            <div class="actions">
+              <label>Decision<select id="decision"></select></label
+              ><button id="respond">Submit response</button>
+            </div>
+          </div>
+          <div class="measurements">
+            <div><label>Attempt</label><b id="attempt">—</b></div>
+            <div><label>Lease remaining</label><b id="lease">—</b></div>
+            <div><label>Deadline</label><b id="deadline">—</b></div>
+            <div><label>Retries</label><b id="retries">—</b></div>
+          </div>
+          <div
+            id="labTabs"
+            class="tabs"
+            aria-label="Execution inspection"
+          ></div>
+          <div id="evidence" class="evidence"></div>
+        </section>
+        <section id="versionsView" class="versions-view" hidden>
+          <div class="section-head">
+            <div><span class="kicker">Immutable revisions</span><h2>Versions</h2></div>
+          </div>
+          <div id="versionsList"></div>
+        </section>
+      </main>
+      <section class="inspector" id="buildView">
+        <div class="section-head">
+          <h2>Step Builder</h2>
+          <span id="validation" class="badge">Draft</span>
+        </div>
+        <div id="builder" class="builder"></div>
+        <details class="advanced-editor">
+          <summary>Advanced contract editor</summary>
+        <div id="editorTabs" class="tabs" aria-label="Definition editor"></div>
+        <div id="fields"></div>
+        </details>
+        <div class="inspector-actions">
+          <button id="validate">Validate</button
+          ><button id="publish" class="primary">Publish version</button
+          ><button id="save">Save draft</button
+          ><button id="load">Load draft</button
+          ><button id="duplicate">Duplicate version</button>
+        </div>
+        <p id="message" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </body>
+</html>

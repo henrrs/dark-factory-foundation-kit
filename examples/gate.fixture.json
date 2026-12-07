@@ -1,0 +1,9 @@
+{
+  "inputs": {
+    "coverage": 65,
+    "critical_issues": 0
+  },
+  "parameters": {
+    "minimum_coverage": 80
+  }
+}

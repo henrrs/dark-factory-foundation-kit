@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:factory:step-definition:lab:1",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "metadata",
+    "contract",
+    "implementation",
+    "bindings",
+    "policy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "name",
+        "description",
+        "category",
+        "owner",
+        "tags"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "icon": {
+          "type": "string"
+        },
+        "documentation": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "contract": {
+      "type": "object",
+      "required": [
+        "inputs",
+        "outputs",
+        "parameters",
+        "results"
+      ],
+      "properties": {
+        "inputs": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/port"
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/port"
+          }
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "schema",
+              "required"
+            ],
+            "properties": {
+              "schema": {
+                "type": "object"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "default": {},
+              "description": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "results": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "required_outputs"
+            ],
+            "properties": {
+              "required_outputs": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "postconditions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "implementation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "script_ref"
+          ],
+          "properties": {
+            "type": {
+              "const": "script"
+            },
+            "script_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "agent",
+            "model",
+            "prompt"
+          ],
+          "properties": {
+            "type": {
+              "const": "agent"
+            },
+            "agent": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string"
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "assignee",
+            "instructions"
+          ],
+          "properties": {
+            "type": {
+              "const": "human"
+            },
+            "assignee": {
+              "type": "string",
+              "minLength": 1
+            },
+            "instructions": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "rule"
+          ],
+          "properties": {
+            "type": {
+              "const": "gate"
+            },
+            "rule": {
+              "type": "string",
+              "minLength": 1
+            },
+            "on_true": {
+              "type": "string",
+              "minLength": 1
+            },
+            "on_false": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "rules",
+            "default",
+            "hit_policy"
+          ],
+          "properties": {
+            "type": {
+              "const": "gate"
+            },
+            "rules": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "type": "object",
+                "required": [
+                  "when",
+                  "result"
+                ],
+                "properties": {
+                  "when": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "result": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "default": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hit_policy": {
+              "const": "UNIQUE"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "bindings": {
+      "type": "object",
+      "required": [
+        "inputs",
+        "outputs"
+      ],
+      "properties": {
+        "inputs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "requirements": {
+      "type": "object"
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "permissions": {
+      "type": "object"
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "heartbeat_interval_s",
+        "heartbeat_timeout_s",
+        "attempt_timeout_s",
+        "execution_timeout_s",
+        "max_attempts"
+      ],
+      "properties": {
+        "heartbeat_interval_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "heartbeat_timeout_s": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "progress_timeout_s": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "attempt_timeout_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "execution_timeout_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "graceful_timeout_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wait_timeout_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "backoff_s": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "port": {
+      "type": "object",
+      "required": [
+        "type",
+        "representation",
+        "format",
+        "required",
+        "schema"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "representation": {
+          "enum": [
+            "value",
+            "artifact",
+            "reference"
+          ]
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "schema": {
+          "type": "object"
+        },
+        "constraints": {
+          "type": "object"
+        },
+        "description": {
+          "type": "string"
+        },
+        "cardinality": {
+          "enum": [
+            "single",
+            "collection"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

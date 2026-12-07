@@ -1,0 +1,123 @@
+{
+  "id": "quality.coverage-gate",
+  "version": "1.1.0",
+  "metadata": {
+    "name": "Quality Gate",
+    "description": "Compare coverage and critical issues against policy.",
+    "category": "software-engineering",
+    "owner": "factory-lab",
+    "tags": [
+      "gate",
+      "lab"
+    ],
+    "capabilities": [
+      "quality.coverage-gate"
+    ]
+  },
+  "contract": {
+    "inputs": {
+      "coverage": {
+        "type": "Coverage@1",
+        "representation": "value",
+        "format": "json",
+        "required": true,
+        "schema": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "critical_issues": {
+        "type": "IssueCount@1",
+        "representation": "value",
+        "format": "json",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "outputs": {
+      "coverage": {
+        "type": "Coverage@1",
+        "representation": "value",
+        "format": "json",
+        "required": true,
+        "schema": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "decision": {
+        "type": "Decision@1",
+        "representation": "value",
+        "format": "json",
+        "required": true,
+        "schema": {
+          "enum": [
+            "APPROVED",
+            "REJECTED"
+          ]
+        }
+      }
+    },
+    "parameters": {
+      "minimum_coverage": {
+        "schema": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "required": false,
+        "default": 80
+      }
+    },
+    "results": {
+      "APPROVED": {
+        "required_outputs": [
+          "decision",
+          "coverage"
+        ]
+      },
+      "REJECTED": {
+        "required_outputs": [
+          "decision",
+          "coverage"
+        ]
+      }
+    },
+    "preconditions": [],
+    "invariants": []
+  },
+  "implementation": {
+    "type": "gate",
+    "rule": "inputs.coverage >= parameters.minimum_coverage && inputs.critical_issues == 0"
+  },
+  "bindings": {
+    "inputs": {},
+    "outputs": {
+      "coverage": {
+        "source": "expression",
+        "expression": "inputs.coverage"
+      },
+      "decision": {
+        "source": "expression",
+        "expression": "rule ? \"APPROVED\" : \"REJECTED\""
+      }
+    }
+  },
+  "requirements": {},
+  "effects": [],
+  "permissions": {},
+  "policy": {
+    "heartbeat_interval_s": 10,
+    "heartbeat_timeout_s": 30,
+    "progress_timeout_s": null,
+    "attempt_timeout_s": 1800,
+    "execution_timeout_s": 7200,
+    "max_attempts": 3,
+    "graceful_timeout_s": 15
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "software.run-tests",
+  "version": "1.1.0",
+  "metadata": {
+    "name": "Run Tests",
+    "description": "Run a trusted local test fixture.",
+    "category": "software-engineering",
+    "owner": "factory-lab",
+    "tags": [
+      "script",
+      "lab"
+    ],
+    "capabilities": [
+      "software.run-tests"
+    ]
+  },
+  "contract": {
+    "inputs": {
+      "coverage": {
+        "type": "Coverage@1",
+        "representation": "value",
+        "format": "json",
+        "required": true,
+        "schema": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "outputs": {
+      "test_report": {
+        "type": "TestReport@1",
+        "representation": "value",
+        "format": "json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "required": [
+            "passed",
+            "coverage"
+          ],
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "parameters": {
+      "minimum_coverage": {
+        "schema": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "required": false,
+        "default": 80
+      }
+    },
+    "results": {
+      "COMPLETED": {
+        "required_outputs": [
+          "test_report"
+        ]
+      }
+    },
+    "preconditions": [],
+    "invariants": []
+  },
+  "implementation": {
+    "type": "script",
+    "script_ref": "lab.run-tests"
+  },
+  "bindings": {
+    "inputs": {},
+    "outputs": {
+      "test_report": {
+        "source": "json_file",
+        "path": "outputs/test_report.json"
+      }
+    }
+  },
+  "requirements": {},
+  "effects": [],
+  "permissions": {},
+  "policy": {
+    "heartbeat_interval_s": 10,
+    "heartbeat_timeout_s": 30,
+    "progress_timeout_s": null,
+    "attempt_timeout_s": 1800,
+    "execution_timeout_s": 7200,
+    "max_attempts": 3,
+    "graceful_timeout_s": 15
+  }
+}

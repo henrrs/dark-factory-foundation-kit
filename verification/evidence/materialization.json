@@ -1,0 +1,277 @@
+{
+  "producer": {
+    "activation_key": "0890f3b893d24a9a845e5e8111aaff1c",
+    "attempts": [
+      {
+        "beat_seq": 0,
+        "cleanup": "released",
+        "deadline": 1796574263.9667153,
+        "duration_s": 0.16128945350646973,
+        "ended": 1796572464.1280048,
+        "generation": 1,
+        "heartbeat": 1796572463.9667153,
+        "id": "0890f3b893d24a9a845e5e8111aaff1c-1",
+        "lease": 1796572493.9667153,
+        "progress": 1,
+        "progress_at": 1796572464.0076833,
+        "resources": {
+          "child_cpu_s": 0.063693,
+          "child_maxrss_kib": 21852,
+          "exit_code": 0
+        },
+        "started": 1796572463.9667153,
+        "status": "completed"
+      }
+    ],
+    "checkpoint": null,
+    "created": 1796572463.9639504,
+    "deadline": 1796579663.9639504,
+    "ended": 1796572464.1281776,
+    "id": "0890f3b893d24a9a845e5e8111aaff1c",
+    "inbox": null,
+    "instance": {
+      "definition_ref": {
+        "digest": "sha256:e2e89ef8a0e407790e891cd3068186a2a9c97fef234b1cfa3eb117820c081c2b",
+        "id": "software.generate-specification",
+        "version": "1.0.0"
+      },
+      "node_id": "isolated.90aeb8150efc4855910107aef5406060",
+      "parameters": {}
+    },
+    "manifest": {
+      "definition_ref": {
+        "digest": "sha256:e2e89ef8a0e407790e891cd3068186a2a9c97fef234b1cfa3eb117820c081c2b",
+        "id": "software.generate-specification",
+        "version": "1.0.0"
+      },
+      "fixture_digest": "sha256:d2d5ba6bacd7402c568621289b4f2887ba2190df867359990cb3634267b5ff8f",
+      "implementation": {
+        "agent": "lab.fake-agent",
+        "model": "fixture",
+        "prompt": "Analyze the work item and generate a technical specification.",
+        "type": "agent"
+      },
+      "implementation_digest": "sha256:b7eaa1c8c1b1bdf17d87dbd4cfb511e99a2cbcdc28c8f10e634ceceab12c85fd",
+      "input_digest": "sha256:d2d5ba6bacd7402c568621289b4f2887ba2190df867359990cb3634267b5ff8f",
+      "inputs": {
+        "work_item": {
+          "id": 5842,
+          "title": "Implement customer API"
+        }
+      },
+      "parameters": {},
+      "policy": {
+        "attempt_timeout_s": 1800,
+        "execution_timeout_s": 7200,
+        "graceful_timeout_s": 15,
+        "heartbeat_interval_s": 10,
+        "heartbeat_timeout_s": 30,
+        "max_attempts": 3,
+        "progress_timeout_s": null
+      },
+      "prompt_digest": "sha256:b1bf47a5dc0713dc138a749ff3b041407a5d09651db626573a59005a695fd4a7",
+      "protocol_version": "1.0",
+      "python_version": "3.14.4",
+      "scenario": "normal",
+      "schema_digest": "sha256:9a5770f922ceb9ba7d2523c2dd1fda7d81e97b90c26449bc88905624e62a4a38",
+      "schema_version": "lab:1"
+    },
+    "metrics": {
+      "execution_duration_s": 0.16422724723815918,
+      "input_bytes": 85,
+      "output_bytes": 355,
+      "queue_duration_s": 0.0027649402618408203,
+      "retries": 0,
+      "wait_duration_s": 0
+    },
+    "policy": {
+      "attempt_timeout_s": 1800,
+      "execution_timeout_s": 7200,
+      "graceful_timeout_s": 15,
+      "heartbeat_interval_s": 10,
+      "heartbeat_timeout_s": 30,
+      "max_attempts": 3,
+      "progress_timeout_s": null
+    },
+    "retries": 0,
+    "sequence": 9,
+    "status": "SUCCEEDED",
+    "subscription": null,
+    "terminal": {
+      "attempt_id": "0890f3b893d24a9a845e5e8111aaff1c-1",
+      "error": null,
+      "evidence": [
+        {
+          "adapter": "lab.fake-agent",
+          "prompt_preview": "Analyze the work item and generate a technical specification.\nPublic contract (JSON):\n{\"inputs\":{\"work_item\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"properties\":{\"id\":{\"type\":\"integer\"},\"title\":{\"type\":\"string\"}},\"required\":[\"id\",\"title\"],\"type\":\"object\"},\"type\":\"WorkItem@1\"}},\"invariants\":[],\"outputs\":{\"metadata\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"properties\":{\"work_item_id\":{\"type\":\"integer\"}},\"required\":[\"work_item_id\"],\"type\":\"object\"},\"type\":\"SpecificationMetadata@1\"},\"specification\":{\"constraints\":{\"encoding\":\"utf-8\",\"max_size_bytes\":1048576,\"required_sections\":[\"Overview\",\"Requirements\",\"Acceptance Criteria\"]},\"format\":\"markdown\",\"representation\":\"artifact\",\"required\":true,\"schema\":{\"additionalProperties\":false,\"properties\":{\"artifact_id\":{\"minLength\":1,\"type\":\"string\"},\"checksum\":{\"pattern\":\"^sha256:[0-9a-f]{64}$\",\"type\":\"string\"},\"filename\":{\"pattern\":\"\\\\.md$\",\"type\":\"string\"},\"kind\":{\"const\":\"artifact\"},\"media_type\":{\"const\":\"text/markdown\"},\"semantic_type\":{\"const\":\"TechnicalSpecification@1\"},\"size_bytes\":{\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"kind\",\"artifact_id\",\"semantic_type\",\"media_type\",\"filename\",\"size_bytes\",\"checksum\"],\"type\":\"object\"},\"type\":\"TechnicalSpecification@1\"}},\"parameters\":{},\"preconditions\":[],\"results\":{\"GENERATED\":{\"required_outputs\":[\"specification\",\"metadata\"]}}}\nReturn one JSON object with markdown (string) and metadata (object).",
+          "type": "agent"
+        },
+        {
+          "definition_digest": "sha256:e2e89ef8a0e407790e891cd3068186a2a9c97fef234b1cfa3eb117820c081c2b",
+          "inputs_digest": "sha256:d2d5ba6bacd7402c568621289b4f2887ba2190df867359990cb3634267b5ff8f",
+          "outputs_digest": "sha256:d9099dc94bd4079857681dcc3216de8d36bba9dfb5b1f63424a02db5f82b83dc",
+          "type": "contract_validation"
+        }
+      ],
+      "execution_id": "0890f3b893d24a9a845e5e8111aaff1c",
+      "outputs": {
+        "metadata": {
+          "work_item_id": 5842
+        },
+        "specification": {
+          "artifact_id": "d04dbb3f374b28d6604d0dc12678c65464cb60e17527151d90e846671f128fea",
+          "checksum": "sha256:d04dbb3f374b28d6604d0dc12678c65464cb60e17527151d90e846671f128fea",
+          "filename": "specification.md",
+          "kind": "artifact",
+          "media_type": "text/markdown",
+          "semantic_type": "TechnicalSpecification@1",
+          "size_bytes": 168
+        }
+      },
+      "protocol_version": "1.0",
+      "result": "GENERATED",
+      "status": "SUCCEEDED"
+    }
+  },
+  "consumer": {
+    "activation_key": "7ae49cfe2ce445ffb7e4dcf9f6aeb840",
+    "attempts": [
+      {
+        "beat_seq": 0,
+        "cleanup": "released",
+        "deadline": 1796574264.1605284,
+        "diagnostics": [
+          {
+            "exit_code": 0,
+            "stderr": "Trusted fixture completed",
+            "stdout": "Report written",
+            "type": "script"
+          }
+        ],
+        "duration_s": 0.15781259536743164,
+        "ended": 1796572464.318341,
+        "generation": 1,
+        "heartbeat": 1796572464.1605284,
+        "id": "7ae49cfe2ce445ffb7e4dcf9f6aeb840-1",
+        "lease": 1796572494.1605284,
+        "progress": 1,
+        "progress_at": 1796572464.1988869,
+        "resources": {
+          "child_cpu_s": 0.083716,
+          "child_maxrss_kib": 21924,
+          "exit_code": 0
+        },
+        "started": 1796572464.1605284,
+        "status": "completed"
+      }
+    ],
+    "checkpoint": null,
+    "created": 1796572464.1562028,
+    "deadline": 1796579664.1562028,
+    "ended": 1796572464.3185132,
+    "id": "7ae49cfe2ce445ffb7e4dcf9f6aeb840",
+    "inbox": null,
+    "instance": {
+      "definition_ref": {
+        "digest": "sha256:5168a37e916ab1133ff4e7144969a746cfdcf4277f126334fe8cb901b6149590",
+        "id": "software.inspect-markdown",
+        "version": "1.0.0"
+      },
+      "node_id": "isolated.6329976639014f3ea901a2e9ca6e3e63",
+      "parameters": {}
+    },
+    "manifest": {
+      "definition_ref": {
+        "digest": "sha256:5168a37e916ab1133ff4e7144969a746cfdcf4277f126334fe8cb901b6149590",
+        "id": "software.inspect-markdown",
+        "version": "1.0.0"
+      },
+      "fixture_digest": "sha256:67a9974444fa4943b351d81f421886c7625880883ea54631e82f20292d81f3b3",
+      "implementation": {
+        "script_ref": "lab.inspect-markdown",
+        "type": "script"
+      },
+      "implementation_digest": "sha256:b7eaa1c8c1b1bdf17d87dbd4cfb511e99a2cbcdc28c8f10e634ceceab12c85fd",
+      "input_digest": "sha256:67a9974444fa4943b351d81f421886c7625880883ea54631e82f20292d81f3b3",
+      "inputs": {
+        "specification": {
+          "artifact_id": "d04dbb3f374b28d6604d0dc12678c65464cb60e17527151d90e846671f128fea",
+          "checksum": "sha256:d04dbb3f374b28d6604d0dc12678c65464cb60e17527151d90e846671f128fea",
+          "filename": "specification.md",
+          "kind": "artifact",
+          "media_type": "text/markdown",
+          "semantic_type": "TechnicalSpecification@1",
+          "size_bytes": 168
+        }
+      },
+      "parameters": {},
+      "policy": {
+        "attempt_timeout_s": 1800,
+        "execution_timeout_s": 7200,
+        "graceful_timeout_s": 15,
+        "heartbeat_interval_s": 10,
+        "heartbeat_timeout_s": 30,
+        "max_attempts": 3,
+        "progress_timeout_s": null
+      },
+      "protocol_version": "1.0",
+      "python_version": "3.14.4",
+      "scenario": "normal",
+      "schema_digest": "sha256:9a5770f922ceb9ba7d2523c2dd1fda7d81e97b90c26449bc88905624e62a4a38",
+      "schema_version": "lab:1"
+    },
+    "metrics": {
+      "execution_duration_s": 0.16231036186218262,
+      "input_bytes": 349,
+      "output_bytes": 94,
+      "queue_duration_s": 0.0043256282806396484,
+      "retries": 0,
+      "wait_duration_s": 0
+    },
+    "policy": {
+      "attempt_timeout_s": 1800,
+      "execution_timeout_s": 7200,
+      "graceful_timeout_s": 15,
+      "heartbeat_interval_s": 10,
+      "heartbeat_timeout_s": 30,
+      "max_attempts": 3,
+      "progress_timeout_s": null
+    },
+    "retries": 0,
+    "sequence": 10,
+    "status": "SUCCEEDED",
+    "subscription": null,
+    "terminal": {
+      "attempt_id": "7ae49cfe2ce445ffb7e4dcf9f6aeb840-1",
+      "error": null,
+      "evidence": [
+        {
+          "exit_code": 0,
+          "stderr": "Trusted fixture completed",
+          "stdout": "Report written",
+          "type": "script"
+        },
+        {
+          "definition_digest": "sha256:5168a37e916ab1133ff4e7144969a746cfdcf4277f126334fe8cb901b6149590",
+          "inputs_digest": "sha256:67a9974444fa4943b351d81f421886c7625880883ea54631e82f20292d81f3b3",
+          "outputs_digest": "sha256:38c650db655a01819932d43c2ea00426daf3d184b09e2e2630ce10ddda4f99d3",
+          "type": "contract_validation"
+        }
+      ],
+      "execution_id": "7ae49cfe2ce445ffb7e4dcf9f6aeb840",
+      "outputs": {
+        "inspection": {
+          "headings": [
+            "Overview",
+            "Requirements",
+            "Acceptance Criteria"
+          ],
+          "size_bytes": 168
+        }
+      },
+      "protocol_version": "1.0",
+      "result": "COMPLETED",
+      "status": "SUCCEEDED"
+    }
+  }
+}

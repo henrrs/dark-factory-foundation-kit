@@ -1,0 +1,288 @@
+{
+  "renamed_binding": {
+    "implementation": {
+      "agent": "lab.fake-agent",
+      "model": "fixture",
+      "prompt": "Analyze the work item and generate a technical specification.",
+      "type": "agent"
+    },
+    "adapter_digest": "sha256:956bb4abbf387181c14f7a93830e5434090dc574666abde1dace15b9622e203a",
+    "bindings": {
+      "inputs": {},
+      "outputs": {
+        "specification": {
+          "source": "file",
+          "path": "outputs/nested/custom.md"
+        },
+        "metadata": {
+          "source": "json_file",
+          "path": "outputs/metadata.json"
+        }
+      }
+    },
+    "terminal": {
+      "attempt_id": "0448aae07fb44694a14301a12f8424cd-1",
+      "error": null,
+      "evidence": [
+        {
+          "adapter": "lab.fake-agent",
+          "prompt_preview": "Analyze the work item and generate a technical specification.\nPublic contract (JSON):\n{\"inputs\":{\"work_item\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"properties\":{\"id\":{\"type\":\"integer\"},\"title\":{\"type\":\"string\"}},\"required\":[\"id\",\"title\"],\"type\":\"object\"},\"type\":\"WorkItem@1\"}},\"invariants\":[],\"outputs\":{\"metadata\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"properties\":{\"work_item_id\":{\"type\":\"integer\"}},\"required\":[\"work_item_id\"],\"type\":\"object\"},\"type\":\"SpecificationMetadata@1\"},\"specification\":{\"constraints\":{\"encoding\":\"utf-8\",\"max_size_bytes\":1048576,\"required_sections\":[\"Overview\",\"Requirements\",\"Acceptance Criteria\"]},\"format\":\"markdown\",\"representation\":\"artifact\",\"required\":true,\"schema\":{\"additionalProperties\":false,\"properties\":{\"artifact_id\":{\"minLength\":1,\"type\":\"string\"},\"checksum\":{\"pattern\":\"^sha256:[0-9a-f]{64}$\",\"type\":\"string\"},\"filename\":{\"pattern\":\"\\\\.md$\",\"type\":\"string\"},\"kind\":{\"const\":\"artifact\"},\"media_type\":{\"const\":\"text/markdown\"},\"semantic_type\":{\"const\":\"TechnicalSpecification@1\"},\"size_bytes\":{\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"kind\",\"artifact_id\",\"semantic_type\",\"media_type\",\"filename\",\"size_bytes\",\"checksum\"],\"type\":\"object\"},\"type\":\"TechnicalSpecification@1\"}},\"parameters\":{},\"preconditions\":[],\"results\":{\"GENERATED\":{\"required_outputs\":[\"specification\",\"metadata\"]}}}\nReturn exactly one JSON object with result (a declared business result) and outputs (an object).\nAvailable response fields (JSON):\n{\"metadata\":{\"port\":\"metadata\",\"schema\":{\"properties\":{\"work_item_id\":{\"type\":\"integer\"}},\"required\":[\"work_item_id\"],\"type\":\"object\"},\"source\":\"json_file\"},\"specification\":{\"content\":\"UTF-8 string or object with base64 string\",\"file_media_type\":\"text/markdown\",\"port\":\"specification\",\"source\":\"file\"}}",
+          "type": "agent"
+        },
+        {
+          "definition_digest": "sha256:868cdff8f4d6dc395eb1319b598584a027317b0f954fac2b3d74b4acdee874de",
+          "inputs_digest": "sha256:d2d5ba6bacd7402c568621289b4f2887ba2190df867359990cb3634267b5ff8f",
+          "outputs_digest": "sha256:a8e8d0b471dc6fccc7b975bb69e3ba057f2d1a01fa8216fd16ebee4975f40f20",
+          "type": "contract_validation"
+        }
+      ],
+      "execution_id": "0448aae07fb44694a14301a12f8424cd",
+      "outputs": {
+        "metadata": {
+          "work_item_id": 5842
+        },
+        "specification": {
+          "artifact_id": "d04dbb3f374b28d6604d0dc12678c65464cb60e17527151d90e846671f128fea",
+          "checksum": "sha256:d04dbb3f374b28d6604d0dc12678c65464cb60e17527151d90e846671f128fea",
+          "filename": "custom.md",
+          "kind": "artifact",
+          "media_type": "text/markdown",
+          "semantic_type": "TechnicalSpecification@1",
+          "size_bytes": 168
+        }
+      },
+      "protocol_version": "1.0",
+      "result": "GENERATED",
+      "status": "SUCCEEDED"
+    },
+    "artifact_contents": {
+      "specification": "# Technical Specification\n\n## Overview\nImplement customer API\n\n## Requirements\n- Review work item 5842.\n\n## Acceptance Criteria\n- Validate the published specification.\n"
+    }
+  },
+  "inventory_variance": {
+    "implementation": {
+      "script_ref": "inventory.reconcile",
+      "type": "script"
+    },
+    "adapter_digest": "sha256:af3092df07f84eae04799674a5523148dbc877f4ec5fb03a8644ca1102144846",
+    "bindings": {
+      "inputs": {
+        "observed": {
+          "target": "json_file",
+          "path": "inputs/warehouse/count.json"
+        }
+      },
+      "outputs": {
+        "delta": {
+          "source": "value"
+        },
+        "discrepancies": {
+          "source": "file",
+          "path": "outputs/stock/discrepancies.csv"
+        }
+      }
+    },
+    "terminal": {
+      "attempt_id": "d202ed02114d47a5a033e6d9651cb110-1",
+      "error": null,
+      "evidence": [
+        {
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "",
+          "type": "script"
+        },
+        {
+          "definition_digest": "sha256:36829893e306404b8e1f546387f386b52c97f6ab02580c543fbd03fdcf0e99a7",
+          "inputs_digest": "sha256:8e6f6a8a33995579da22cfbbb1a2076ea6b2116fe52fcd481bdcfedfee5f43d6",
+          "outputs_digest": "sha256:76a871ae729596c6e16c0c679874a69e7ebcb3394eff92e137083880f6501fcc",
+          "type": "contract_validation"
+        }
+      ],
+      "execution_id": "d202ed02114d47a5a033e6d9651cb110",
+      "outputs": {
+        "delta": -3,
+        "discrepancies": {
+          "artifact_id": "7698080107c0c9c1dc9b98bad8d26277c90e0d154bcd8225ee84804bb3b0d1b4",
+          "checksum": "sha256:7698080107c0c9c1dc9b98bad8d26277c90e0d154bcd8225ee84804bb3b0d1b4",
+          "filename": "discrepancies.csv",
+          "kind": "artifact",
+          "media_type": "text/csv",
+          "semantic_type": "DiscrepancyReport@1",
+          "size_bytes": 43
+        }
+      },
+      "protocol_version": "1.0",
+      "result": "VARIANCE",
+      "status": "SUCCEEDED"
+    },
+    "artifact_contents": {
+      "discrepancies": "sku,expected,observed,delta\nLINK-20,9,6,-3\n"
+    }
+  },
+  "inventory_balanced": {
+    "implementation": {
+      "script_ref": "inventory.reconcile",
+      "type": "script"
+    },
+    "adapter_digest": "sha256:af3092df07f84eae04799674a5523148dbc877f4ec5fb03a8644ca1102144846",
+    "bindings": {
+      "inputs": {
+        "observed": {
+          "target": "json_file",
+          "path": "inputs/warehouse/count.json"
+        }
+      },
+      "outputs": {
+        "delta": {
+          "source": "value"
+        },
+        "discrepancies": {
+          "source": "file",
+          "path": "outputs/stock/discrepancies.csv"
+        }
+      }
+    },
+    "terminal": {
+      "attempt_id": "0d4cc017f6c0419eb63df7478040ec41-1",
+      "error": null,
+      "evidence": [
+        {
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "",
+          "type": "script"
+        },
+        {
+          "definition_digest": "sha256:36829893e306404b8e1f546387f386b52c97f6ab02580c543fbd03fdcf0e99a7",
+          "inputs_digest": "sha256:691e6bab2a5c52f7dc8e13e64560e61a94aed6a0df72cef518a622f9f15949ed",
+          "outputs_digest": "sha256:a999afcba227edca7bf67b269a6a23b1d4be42358bcf22ce95172fd043055eb0",
+          "type": "contract_validation"
+        }
+      ],
+      "execution_id": "0d4cc017f6c0419eb63df7478040ec41",
+      "outputs": {
+        "delta": 0
+      },
+      "protocol_version": "1.0",
+      "result": "BALANCED",
+      "status": "SUCCEEDED"
+    },
+    "artifact_contents": {}
+  },
+  "transit_divert": {
+    "implementation": {
+      "agent": "transit.route-notice",
+      "model": "fixture",
+      "prompt": "Publish a concise transit accessibility notice when a lift is unavailable.",
+      "type": "agent"
+    },
+    "adapter_digest": "sha256:e597a17bbf8ef33fa008b506ea0fb852f5af1429586ddc3066463112dc7931df",
+    "bindings": {
+      "inputs": {},
+      "outputs": {
+        "route_details": {
+          "source": "structured_response",
+          "field": "details"
+        },
+        "notice": {
+          "source": "file",
+          "path": "outputs/passengers/notice.txt"
+        }
+      }
+    },
+    "terminal": {
+      "attempt_id": "11ccacca8ce94c5facee8a0cb1328896-1",
+      "error": null,
+      "evidence": [
+        {
+          "adapter": "transit.route-notice",
+          "prompt_preview": "Publish a concise transit accessibility notice when a lift is unavailable.\nPublic contract (JSON):\n{\"inputs\":{\"bulletin_id\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"type\":\"string\"},\"type\":\"BulletinId@1\"},\"lift_available\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"type\":\"boolean\"},\"type\":\"LiftStatus@1\"},\"revision\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"type\":\"string\"},\"type\":\"Revision@1\"},\"station\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"type\":\"string\"},\"type\":\"Station@1\"}},\"outputs\":{\"bulletin\":{\"format\":\"json\",\"representation\":\"reference\",\"required\":false,\"schema\":{\"type\":\"object\"},\"type\":\"ServiceBulletin@1\"},\"notice\":{\"constraints\":{\"nonempty\":true},\"format\":\"text\",\"representation\":\"artifact\",\"required\":false,\"schema\":{\"type\":\"object\"},\"type\":\"PassengerNotice@1\"},\"route_details\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"additionalProperties\":false,\"properties\":{\"alternative_required\":{\"type\":\"boolean\"}},\"required\":[\"alternative_required\"],\"type\":\"object\"},\"type\":\"Accessibility@1\"}},\"parameters\":{},\"results\":{\"AVAILABLE\":{\"postconditions\":[\"outputs.route_details.alternative_required == false\"],\"required_outputs\":[]},\"DIVERT\":{\"postconditions\":[\"outputs.route_details.alternative_required == true\"],\"required_outputs\":[\"notice\",\"bulletin\"]}}}\nReturn exactly one JSON object with result (a declared business result) and outputs (an object).\nAvailable response fields (JSON):\n{\"bulletin\":{\"port\":\"bulletin\",\"schema\":{\"type\":\"object\"},\"source\":\"value\"},\"details\":{\"port\":\"route_details\",\"schema\":{\"additionalProperties\":false,\"properties\":{\"alternative_required\":{\"type\":\"boolean\"}},\"required\":[\"alternative_required\"],\"type\":\"object\"},\"source\":\"structured_response\"},\"notice\":{\"content\":\"UTF-8 string or object with base64 string\",\"file_media_type\":\"text/plain\",\"port\":\"notice\",\"source\":\"file\"}}",
+          "type": "agent"
+        },
+        {
+          "definition_digest": "sha256:298685799dc66803336a8f5a70dec803378f9ebb41c4dddf4779f3c4019deef3",
+          "inputs_digest": "sha256:b55bc6273fc2ff0daa429be82e23cbda987662c2696b75ea20144d87aae47565",
+          "outputs_digest": "sha256:ad16e9077109fa8f1a5ae17e46af8a15924452434ff22fb18be9761d3ef01bfb",
+          "type": "contract_validation"
+        }
+      ],
+      "execution_id": "11ccacca8ce94c5facee8a0cb1328896",
+      "outputs": {
+        "bulletin": {
+          "kind": "reference",
+          "locator": "line-2/238",
+          "revision": "r3",
+          "semantic_type": "ServiceBulletin@1"
+        },
+        "notice": {
+          "artifact_id": "94dfd7719fd951867ecac6ee0e3ab441281f78cfa1389fbaf269acb12d559db5",
+          "checksum": "sha256:94dfd7719fd951867ecac6ee0e3ab441281f78cfa1389fbaf269acb12d559db5",
+          "filename": "notice.txt",
+          "kind": "artifact",
+          "media_type": "text/plain",
+          "semantic_type": "PassengerNotice@1",
+          "size_bytes": 64
+        },
+        "route_details": {
+          "alternative_required": true
+        }
+      },
+      "protocol_version": "1.0",
+      "result": "DIVERT",
+      "status": "SUCCEEDED"
+    },
+    "artifact_contents": {
+      "notice": "Lift out of service at Central. Use the signed step-free route.\n"
+    }
+  },
+  "transit_available": {
+    "implementation": {
+      "agent": "transit.route-notice",
+      "model": "fixture",
+      "prompt": "Publish a concise transit accessibility notice when a lift is unavailable.",
+      "type": "agent"
+    },
+    "adapter_digest": "sha256:e597a17bbf8ef33fa008b506ea0fb852f5af1429586ddc3066463112dc7931df",
+    "bindings": {
+      "inputs": {},
+      "outputs": {
+        "route_details": {
+          "source": "structured_response",
+          "field": "details"
+        },
+        "notice": {
+          "source": "file",
+          "path": "outputs/passengers/notice.txt"
+        }
+      }
+    },
+    "terminal": {
+      "attempt_id": "a58e772d044f49a181000eba55e1b94b-1",
+      "error": null,
+      "evidence": [
+        {
+          "adapter": "transit.route-notice",
+          "prompt_preview": "Publish a concise transit accessibility notice when a lift is unavailable.\nPublic contract (JSON):\n{\"inputs\":{\"bulletin_id\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"type\":\"string\"},\"type\":\"BulletinId@1\"},\"lift_available\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"type\":\"boolean\"},\"type\":\"LiftStatus@1\"},\"revision\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"type\":\"string\"},\"type\":\"Revision@1\"},\"station\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"type\":\"string\"},\"type\":\"Station@1\"}},\"outputs\":{\"bulletin\":{\"format\":\"json\",\"representation\":\"reference\",\"required\":false,\"schema\":{\"type\":\"object\"},\"type\":\"ServiceBulletin@1\"},\"notice\":{\"constraints\":{\"nonempty\":true},\"format\":\"text\",\"representation\":\"artifact\",\"required\":false,\"schema\":{\"type\":\"object\"},\"type\":\"PassengerNotice@1\"},\"route_details\":{\"format\":\"json\",\"representation\":\"value\",\"required\":true,\"schema\":{\"additionalProperties\":false,\"properties\":{\"alternative_required\":{\"type\":\"boolean\"}},\"required\":[\"alternative_required\"],\"type\":\"object\"},\"type\":\"Accessibility@1\"}},\"parameters\":{},\"results\":{\"AVAILABLE\":{\"postconditions\":[\"outputs.route_details.alternative_required == false\"],\"required_outputs\":[]},\"DIVERT\":{\"postconditions\":[\"outputs.route_details.alternative_required == true\"],\"required_outputs\":[\"notice\",\"bulletin\"]}}}\nReturn exactly one JSON object with result (a declared business result) and outputs (an object).\nAvailable response fields (JSON):\n{\"bulletin\":{\"port\":\"bulletin\",\"schema\":{\"type\":\"object\"},\"source\":\"value\"},\"details\":{\"port\":\"route_details\",\"schema\":{\"additionalProperties\":false,\"properties\":{\"alternative_required\":{\"type\":\"boolean\"}},\"required\":[\"alternative_required\"],\"type\":\"object\"},\"source\":\"structured_response\"},\"notice\":{\"content\":\"UTF-8 string or object with base64 string\",\"file_media_type\":\"text/plain\",\"port\":\"notice\",\"source\":\"file\"}}",
+          "type": "agent"
+        },
+        {
+          "definition_digest": "sha256:298685799dc66803336a8f5a70dec803378f9ebb41c4dddf4779f3c4019deef3",
+          "inputs_digest": "sha256:d9f4f34f9348ac62be7d79c1ec67f713758f014a815493084bde71cb5456754e",
+          "outputs_digest": "sha256:bdbbcd9233818cfef3f99c55c4fed4bd9f284d9c25c8bb13641e4b5b71c73b93",
+          "type": "contract_validation"
+        }
+      ],
+      "execution_id": "a58e772d044f49a181000eba55e1b94b",
+      "outputs": {
+        "route_details": {
+          "alternative_required": false
+        }
+      },
+      "protocol_version": "1.0",
+      "result": "AVAILABLE",
+      "status": "SUCCEEDED"
+    },
+    "artifact_contents": {}
+  }
+}

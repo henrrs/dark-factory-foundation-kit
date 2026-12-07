@@ -1,0 +1,147 @@
+{
+  "id": "transit.route-notice",
+  "version": "1.1.0",
+  "metadata": {
+    "name": "Publish an accessibility notice",
+    "description": "Publish an accessibility notice",
+    "category": "transit",
+    "owner": "factory-lab",
+    "tags": [
+      "agent",
+      "extension"
+    ],
+    "capabilities": [
+      "transit.route-notice"
+    ]
+  },
+  "contract": {
+    "inputs": {
+      "station": {
+        "type": "Station@1",
+        "schema": {
+          "type": "string"
+        },
+        "required": true,
+        "format": "json",
+        "representation": "value"
+      },
+      "lift_available": {
+        "type": "LiftStatus@1",
+        "schema": {
+          "type": "boolean"
+        },
+        "required": true,
+        "format": "json",
+        "representation": "value"
+      },
+      "bulletin_id": {
+        "type": "BulletinId@1",
+        "schema": {
+          "type": "string"
+        },
+        "required": true,
+        "format": "json",
+        "representation": "value"
+      },
+      "revision": {
+        "type": "Revision@1",
+        "schema": {
+          "type": "string"
+        },
+        "required": true,
+        "format": "json",
+        "representation": "value"
+      }
+    },
+    "parameters": {},
+    "outputs": {
+      "route_details": {
+        "type": "Accessibility@1",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "alternative_required": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "alternative_required"
+          ],
+          "additionalProperties": false
+        },
+        "required": true,
+        "format": "json",
+        "representation": "value"
+      },
+      "notice": {
+        "type": "PassengerNotice@1",
+        "schema": {
+          "type": "object"
+        },
+        "required": false,
+        "format": "text",
+        "representation": "artifact",
+        "constraints": {
+          "nonempty": true
+        }
+      },
+      "bulletin": {
+        "type": "ServiceBulletin@1",
+        "schema": {
+          "type": "object"
+        },
+        "required": false,
+        "format": "json",
+        "representation": "reference"
+      }
+    },
+    "results": {
+      "DIVERT": {
+        "required_outputs": [
+          "notice",
+          "bulletin"
+        ],
+        "postconditions": [
+          "outputs.route_details.alternative_required == true"
+        ]
+      },
+      "AVAILABLE": {
+        "required_outputs": [],
+        "postconditions": [
+          "outputs.route_details.alternative_required == false"
+        ]
+      }
+    }
+  },
+  "implementation": {
+    "type": "agent",
+    "agent": "transit.route-notice",
+    "model": "fixture",
+    "prompt": "Publish a concise transit accessibility notice when a lift is unavailable."
+  },
+  "bindings": {
+    "inputs": {},
+    "outputs": {
+      "route_details": {
+        "source": "structured_response",
+        "field": "details"
+      },
+      "notice": {
+        "source": "file",
+        "path": "outputs/passengers/notice.txt"
+      }
+    }
+  },
+  "requirements": {},
+  "effects": [],
+  "permissions": {},
+  "policy": {
+    "heartbeat_interval_s": 10,
+    "heartbeat_timeout_s": 30,
+    "progress_timeout_s": null,
+    "attempt_timeout_s": 1800,
+    "execution_timeout_s": 7200,
+    "max_attempts": 3,
+    "graceful_timeout_s": 15
+  }
+}

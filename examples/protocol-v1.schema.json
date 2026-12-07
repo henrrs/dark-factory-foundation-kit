@@ -1,0 +1,931 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:factory:protocol:lab:1",
+  "$defs": {
+    "component_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "artifact"
+        },
+        "artifact_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "semantic_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "filename": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "checksum": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "artifact_id",
+        "semantic_type",
+        "media_type",
+        "filename",
+        "size_bytes",
+        "checksum"
+      ],
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "reference"
+        },
+        "semantic_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "semantic_type",
+        "locator",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "fixture": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "type": "object"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "inputs",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": "1.0"
+        },
+        "definition_ref": {
+          "$ref": "#/$defs/component_ref"
+        },
+        "fixture": {
+          "$ref": "#/$defs/fixture"
+        },
+        "scenario": {
+          "enum": [
+            "normal",
+            "missing_output",
+            "retry_once",
+            "heartbeat_loss",
+            "hang",
+            "no_progress",
+            "unknown_effect",
+            "script_error"
+          ]
+        }
+      },
+      "required": [
+        "protocol_version",
+        "definition_ref",
+        "fixture"
+      ],
+      "additionalProperties": false
+    },
+    "signal": {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": "1.0"
+        },
+        "execution_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subscription_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fields": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "execution_id",
+        "subscription_id",
+        "signal_id",
+        "result",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "category",
+        "retryable",
+        "message",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": "1.0"
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lease_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "time": {
+          "type": "number"
+        },
+        "trace_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "channel": {
+          "enum": [
+            "control",
+            "log",
+            "metric"
+          ]
+        },
+        "data": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "event_id",
+        "event_type",
+        "execution_id",
+        "attempt_id",
+        "lease_generation",
+        "sequence",
+        "time",
+        "trace_id",
+        "status",
+        "channel",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": "1.0"
+        },
+        "execution_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lease_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "definition_ref": {
+          "$ref": "#/$defs/component_ref"
+        },
+        "inputs": {
+          "type": "object"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "deadline": {
+          "type": "number"
+        },
+        "checkpoint": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "protocol_version",
+        "execution_id",
+        "attempt_id",
+        "lease_generation",
+        "definition_ref",
+        "inputs",
+        "parameters",
+        "deadline",
+        "checkpoint"
+      ],
+      "additionalProperties": false
+    },
+    "proposal": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "Completed"
+            },
+            "result": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outputs": {
+              "type": "object"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "result",
+            "outputs",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "Waiting"
+            },
+            "subscription_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "subscription_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "Failed"
+            },
+            "error": {
+              "$ref": "#/$defs/error"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "cancel": {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": "1.0"
+        }
+      },
+      "required": [
+        "protocol_version"
+      ],
+      "additionalProperties": false
+    },
+    "instance": {
+      "type": "object",
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition_ref": {
+          "$ref": "#/$defs/component_ref"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "node_id",
+        "definition_ref",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "attempt": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "started": {
+          "type": "number"
+        },
+        "deadline": {
+          "type": "number"
+        },
+        "lease": {
+          "type": "number"
+        },
+        "heartbeat": {
+          "type": "number"
+        },
+        "beat_seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "progress_at": {
+          "type": "number"
+        },
+        "progress": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "active",
+            "expired",
+            "failed",
+            "suspended",
+            "interrupted",
+            "completed"
+          ]
+        },
+        "cleanup": {
+          "enum": [
+            "reserved",
+            "released",
+            "stopping",
+            "quarantined"
+          ]
+        },
+        "ended": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "duration_s": {
+          "type": "number"
+        },
+        "resources": {
+          "type": "object"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "generation",
+        "started",
+        "deadline",
+        "lease",
+        "heartbeat",
+        "beat_seq",
+        "progress_at",
+        "progress",
+        "status",
+        "cleanup",
+        "ended"
+      ],
+      "additionalProperties": false
+    },
+    "implementation_ref": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "script",
+            "agent",
+            "human",
+            "gate"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "identity_profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protocol_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_version": {
+          "const": "lab:1"
+        },
+        "definition_ref": {
+          "$ref": "#/$defs/component_ref"
+        },
+        "definition_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "implementation": {
+          "type": "object"
+        },
+        "implementation_digest": {
+          "type": ["string", "null"],
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "environment_digest": {
+          "type": ["string", "null"],
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "sdk_adapter_digest": {
+          "type": ["string", "null"],
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "runtime_release_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "package_digest": {
+          "type": ["string", "null"]
+        },
+        "schema_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "python_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy": {
+          "type": "object"
+        },
+        "inputs": {
+          "type": "object"
+        },
+        "artifact_inputs": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/artifact"
+          }
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "fixture_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "input_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "scenario": {
+          "enum": [
+            "normal",
+            "missing_output",
+            "retry_once",
+            "heartbeat_loss",
+            "hang",
+            "no_progress",
+            "unknown_effect",
+            "script_error"
+          ]
+        },
+        "implementation_ref": {
+          "$ref": "#/$defs/implementation_ref"
+        },
+        "adapter_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "prompt_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "identity_profile",
+        "protocol_version",
+        "schema_version",
+        "definition_ref",
+        "definition_digest",
+        "implementation",
+        "implementation_digest",
+        "environment_digest",
+        "sdk_adapter_digest",
+        "runtime_release_digest",
+        "package_digest",
+        "schema_digest",
+        "python_version",
+        "policy",
+        "inputs",
+        "parameters",
+        "fixture_digest",
+        "input_digest",
+        "scenario"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instance": {
+          "$ref": "#/$defs/instance"
+        },
+        "activation_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest": {
+          "$ref": "#/$defs/manifest"
+        },
+        "status": {
+          "enum": [
+            "PENDING",
+            "READY",
+            "RUNNING",
+            "FINALIZING",
+            "RETRY_WAIT",
+            "WAITING",
+            "CANCELLING",
+            "SUCCEEDED",
+            "FAILED",
+            "CANCELLED",
+            "SKIPPED"
+          ]
+        },
+        "created": {
+          "type": "number"
+        },
+        "ended": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "deadline": {
+          "type": "number"
+        },
+        "policy": {
+          "type": "object"
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attempt"
+          }
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "terminal": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "subscription": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checkpoint": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "inbox": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "metrics": {
+          "type": "object"
+        },
+        "wait_started": {
+          "type": "number"
+        },
+        "wait_deadline": {
+          "type": "number"
+        },
+        "retry_at": {
+          "type": "number"
+        },
+        "cleanup_deadline": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "instance",
+        "activation_key",
+        "manifest",
+        "status",
+        "created",
+        "ended",
+        "deadline",
+        "policy",
+        "attempts",
+        "sequence",
+        "retries",
+        "terminal",
+        "subscription",
+        "checkpoint",
+        "inbox",
+        "metrics"
+      ],
+      "additionalProperties": false
+    },
+    "program_event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "protocol_version": {
+              "const": "1.0"
+            },
+            "kind": {
+              "const": "log"
+            },
+            "level": {
+              "enum": [
+                "debug",
+                "info",
+                "warn",
+                "error"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "level",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocol_version": {
+              "const": "1.0"
+            },
+            "kind": {
+              "const": "metric"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,47}$"
+            },
+            "value": {
+              "type": "number",
+              "minimum": -1000000000000000.0,
+              "maximum": 1000000000000000.0
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "name",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocol_version": {
+              "const": "1.0"
+            },
+            "kind": {
+              "const": "progress"
+            },
+            "marker": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "marker"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/run"
+    },
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/event"
+    },
+    {
+      "$ref": "#/$defs/signal"
+    },
+    {
+      "$ref": "#/$defs/proposal"
+    },
+    {
+      "$ref": "#/$defs/artifact"
+    },
+    {
+      "$ref": "#/$defs/reference"
+    },
+    {
+      "$ref": "#/$defs/fixture"
+    },
+    {
+      "$ref": "#/$defs/component_ref"
+    },
+    {
+      "$ref": "#/$defs/error"
+    },
+    {
+      "$ref": "#/$defs/cancel"
+    },
+    {
+      "$ref": "#/$defs/execution"
+    },
+    {
+      "$ref": "#/$defs/attempt"
+    },
+    {
+      "$ref": "#/$defs/instance"
+    },
+    {
+      "$ref": "#/$defs/manifest"
+    },
+    {
+      "$ref": "#/$defs/implementation_ref"
+    },
+    {
+      "$ref": "#/$defs/program_event"
+    }
+  ]
+}

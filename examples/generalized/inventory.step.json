@@ -1,0 +1,142 @@
+{
+  "id": "inventory.reconcile-stock",
+  "version": "1.1.0",
+  "metadata": {
+    "name": "Reconcile stocked items",
+    "description": "Reconcile stocked items",
+    "category": "inventory",
+    "owner": "factory-lab",
+    "tags": [
+      "script",
+      "extension"
+    ],
+    "capabilities": [
+      "inventory.reconcile-stock"
+    ]
+  },
+  "contract": {
+    "inputs": {
+      "sku": {
+        "type": "SKU@1",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "LINK-20",
+            "LINK-30"
+          ]
+        },
+        "required": true,
+        "format": "json",
+        "representation": "value"
+      },
+      "observed": {
+        "type": "InventoryCount@1",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "LINK-20": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "LINK-30": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "LINK-20",
+            "LINK-30"
+          ],
+          "additionalProperties": false
+        },
+        "required": true,
+        "format": "json",
+        "representation": "value"
+      }
+    },
+    "parameters": {
+      "expected": {
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required": true
+      }
+    },
+    "outputs": {
+      "delta": {
+        "type": "QuantityDelta@1",
+        "schema": {
+          "type": "integer"
+        },
+        "required": true,
+        "format": "json",
+        "representation": "value"
+      },
+      "discrepancies": {
+        "type": "DiscrepancyReport@1",
+        "schema": {
+          "type": "object"
+        },
+        "required": false,
+        "format": "csv",
+        "representation": "artifact",
+        "constraints": {
+          "nonempty": true,
+          "max_size_bytes": 8192
+        }
+      }
+    },
+    "results": {
+      "BALANCED": {
+        "required_outputs": [
+          "delta"
+        ],
+        "postconditions": [
+          "outputs.delta == 0"
+        ]
+      },
+      "VARIANCE": {
+        "required_outputs": [
+          "discrepancies"
+        ],
+        "postconditions": [
+          "outputs.delta != 0"
+        ]
+      }
+    }
+  },
+  "implementation": {
+    "type": "script",
+    "script_ref": "inventory.reconcile"
+  },
+  "bindings": {
+    "inputs": {
+      "observed": {
+        "target": "json_file",
+        "path": "inputs/warehouse/count.json"
+      }
+    },
+    "outputs": {
+      "delta": {
+        "source": "value"
+      },
+      "discrepancies": {
+        "source": "file",
+        "path": "outputs/stock/discrepancies.csv"
+      }
+    }
+  },
+  "requirements": {},
+  "effects": [],
+  "permissions": {},
+  "policy": {
+    "heartbeat_interval_s": 10,
+    "heartbeat_timeout_s": 30,
+    "progress_timeout_s": null,
+    "attempt_timeout_s": 1800,
+    "execution_timeout_s": 7200,
+    "max_attempts": 3,
+    "graceful_timeout_s": 15
+  }
+}

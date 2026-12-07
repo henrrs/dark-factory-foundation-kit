@@ -1,0 +1,158 @@
+{
+  "command": "python -m factory step test",
+  "runs": {
+    "agent": {
+      "business_result": "REVIEW_REQUIRED",
+      "event_types": [
+        "AdapterStarted",
+        "AttemptStarted",
+        "ExecutionCreated",
+        "ExecutionMetrics",
+        "InputsValidated",
+        "ProcessResources",
+        "ResourcesReclaimed",
+        "ResultCommitted",
+        "ResultProposed"
+      ],
+      "outputs": {
+        "brief": {
+          "artifact_id": "180974707aa3e9dbdf16c7fdf4852713cb1cd81d5529e93c2b036b68646333c6",
+          "checksum": "sha256:180974707aa3e9dbdf16c7fdf4852713cb1cd81d5529e93c2b036b68646333c6",
+          "filename": "brief.md",
+          "kind": "artifact",
+          "media_type": "text/markdown",
+          "semantic_type": "ReleaseBrief@1",
+          "size_bytes": 93
+        },
+        "risk": "HIGH"
+      },
+      "status": "SUCCEEDED"
+    },
+    "artifact": {
+      "business_result": "COMPLETED",
+      "event_types": [
+        "AdapterStarted",
+        "AttemptStarted",
+        "ExecutionCreated",
+        "ExecutionMetrics",
+        "InputsValidated",
+        "ProcessResources",
+        "ResourcesReclaimed",
+        "ResultCommitted",
+        "ResultProposed",
+        "ScriptExited"
+      ],
+      "outputs": {
+        "report": {
+          "artifact_id": "7dd66bf310de96b3c8d9aead01d6ae310c0a10e79076d7fad27b27532bc9844d",
+          "checksum": "sha256:7dd66bf310de96b3c8d9aead01d6ae310c0a10e79076d7fad27b27532bc9844d",
+          "filename": "report.md",
+          "kind": "artifact",
+          "media_type": "text/markdown",
+          "semantic_type": "report.render-coverage.report@1",
+          "size_bytes": 55
+        }
+      },
+      "status": "SUCCEEDED"
+    },
+    "gate": {
+      "business_result": "APPROVED",
+      "event_types": [
+        "AdapterStarted",
+        "AttemptStarted",
+        "ExecutionCreated",
+        "ExecutionMetrics",
+        "InputsValidated",
+        "ProcessResources",
+        "Progress",
+        "ResourcesReclaimed",
+        "ResultCommitted",
+        "ResultProposed"
+      ],
+      "outputs": {},
+      "status": "SUCCEEDED"
+    },
+    "human": {
+      "business_result": "REJECTED",
+      "event_types": [
+        "AdapterStarted",
+        "AttemptStarted",
+        "ExecutionCreated",
+        "ExecutionMetrics",
+        "InputsValidated",
+        "ResultCommitted",
+        "ResultProposed",
+        "SignalConsumed",
+        "SignalReceived",
+        "Suspended"
+      ],
+      "outputs": {
+        "comment": "Risk exceeds policy.",
+        "risk": "HIGH"
+      },
+      "status": "SUCCEEDED"
+    },
+    "instrumented": {
+      "business_result": "COMPLETED",
+      "event_types": [
+        "AdapterStarted",
+        "AttemptStarted",
+        "ExecutionCreated",
+        "ExecutionMetrics",
+        "InputsValidated",
+        "ProcessResources",
+        "ProgramLog",
+        "ProgramMetric",
+        "Progress",
+        "ResourcesReclaimed",
+        "ResultCommitted",
+        "ResultProposed",
+        "ScriptExited"
+      ],
+      "outputs": {
+        "result": 4
+      },
+      "status": "SUCCEEDED"
+    },
+    "minimal": {
+      "business_result": "COMPLETED",
+      "event_types": [
+        "AdapterStarted",
+        "AttemptStarted",
+        "ExecutionCreated",
+        "ExecutionMetrics",
+        "InputsValidated",
+        "ProcessResources",
+        "ResourcesReclaimed",
+        "ResultCommitted",
+        "ResultProposed",
+        "ScriptExited"
+      ],
+      "outputs": {
+        "result": "dark factory"
+      },
+      "status": "SUCCEEDED"
+    },
+    "structured": {
+      "business_result": "COMPLETED",
+      "event_types": [
+        "AdapterStarted",
+        "AttemptStarted",
+        "ExecutionCreated",
+        "ExecutionMetrics",
+        "InputsValidated",
+        "ProcessResources",
+        "ProgramLog",
+        "ResourcesReclaimed",
+        "ResultCommitted",
+        "ResultProposed",
+        "ScriptExited"
+      ],
+      "outputs": {
+        "line_count": 4,
+        "net": 150.25
+      },
+      "status": "SUCCEEDED"
+    }
+  }
+}

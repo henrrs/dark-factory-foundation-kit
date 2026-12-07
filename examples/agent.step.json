@@ -1,0 +1,158 @@
+{
+  "id": "software.generate-specification",
+  "version": "1.1.0",
+  "metadata": {
+    "name": "Generate Specification",
+    "description": "Turn a work item into a specification artifact.",
+    "category": "software-engineering",
+    "owner": "factory-lab",
+    "tags": [
+      "agent",
+      "lab"
+    ],
+    "capabilities": [
+      "software.generate-specification"
+    ]
+  },
+  "contract": {
+    "inputs": {
+      "work_item": {
+        "type": "WorkItem@1",
+        "representation": "value",
+        "format": "json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "required": [
+            "id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "title": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "outputs": {
+      "specification": {
+        "type": "TechnicalSpecification@1",
+        "representation": "artifact",
+        "format": "markdown",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "required": [
+            "kind",
+            "artifact_id",
+            "semantic_type",
+            "media_type",
+            "filename",
+            "size_bytes",
+            "checksum"
+          ],
+          "properties": {
+            "kind": {
+              "const": "artifact"
+            },
+            "artifact_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "semantic_type": {
+              "const": "TechnicalSpecification@1"
+            },
+            "media_type": {
+              "const": "text/markdown"
+            },
+            "filename": {
+              "type": "string",
+              "pattern": "\\.md$"
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "checksum": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "constraints": {
+          "encoding": "utf-8",
+          "required_sections": [
+            "Overview",
+            "Requirements",
+            "Acceptance Criteria"
+          ],
+          "max_size_bytes": 1048576
+        }
+      },
+      "metadata": {
+        "type": "SpecificationMetadata@1",
+        "representation": "value",
+        "format": "json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "required": [
+            "work_item_id"
+          ],
+          "properties": {
+            "work_item_id": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "parameters": {},
+    "results": {
+      "GENERATED": {
+        "required_outputs": [
+          "specification",
+          "metadata"
+        ]
+      }
+    },
+    "preconditions": [],
+    "invariants": []
+  },
+  "implementation": {
+    "type": "agent",
+    "agent": "lab.fake-agent",
+    "model": "fixture",
+    "prompt": "Analyze the work item and generate a technical specification."
+  },
+  "bindings": {
+    "inputs": {},
+    "outputs": {
+      "specification": {
+        "source": "file",
+        "path": "outputs/specification.md"
+      },
+      "metadata": {
+        "source": "json_file",
+        "path": "outputs/metadata.json"
+      }
+    }
+  },
+  "requirements": {},
+  "effects": [],
+  "permissions": {},
+  "policy": {
+    "heartbeat_interval_s": 10,
+    "heartbeat_timeout_s": 30,
+    "progress_timeout_s": null,
+    "attempt_timeout_s": 1800,
+    "execution_timeout_s": 7200,
+    "max_attempts": 3,
+    "graceful_timeout_s": 15
+  }
+}

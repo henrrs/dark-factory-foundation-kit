@@ -1,0 +1,4 @@
+[project]
+name = "reference-transform-csv"
+version = "1.0.0"
+dependencies = ["attrs==26.1.0"]

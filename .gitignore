@@ -1,0 +1,4 @@
+.studio/
+.venv/
+__pycache__/
+*.pyc

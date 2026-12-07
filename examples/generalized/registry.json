@@ -1,0 +1,4 @@
+{
+  "inventory.reconcile": {"kind": "script", "entry": "reconcile.py", "logs": ["Reading inventory counts"], "metrics": ["inventory_delta"]},
+  "transit.route-notice": {"kind": "agent", "entry": "route_notice.py", "models": ["fixture"]}
+}

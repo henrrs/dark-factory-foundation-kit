@@ -1,0 +1,60 @@
+PASS agent.step.json
+PASS gate.step.json
+PASS human.step.json
+PASS script.step.json
+test_M5_abstract_edges_match_allowed_lifecycle_edges (test_conformance.Conformance.test_M5_abstract_edges_match_allowed_lifecycle_edges) ... ok
+test_M5_expiry_at_finalization_fences_commit (test_conformance.Conformance.test_M5_expiry_at_finalization_fences_commit) ... ok
+test_M5_human_early_signal_resume_and_terminal_absorption (test_conformance.Conformance.test_M5_human_early_signal_resume_and_terminal_absorption) ... ok
+test_M5_invalid_proposal_never_publishes (test_conformance.Conformance.test_M5_invalid_proposal_never_publishes) ... ok
+test_M5_retry_is_blocked_on_cleanup_and_stale_receipt_has_no_authority (test_conformance.Conformance.test_M5_retry_is_blocked_on_cleanup_and_stale_receipt_has_no_authority) ... ok
+test_A01_four_templates_immutable_registry (test_domain.Core.test_A01_four_templates_immutable_registry) ... ok
+test_A02_invalid_definitions_and_missing_parameter (test_domain.Core.test_A02_invalid_definitions_and_missing_parameter) ... ok
+test_A03_protocol_ports_and_variants (test_domain.Core.test_A03_protocol_ports_and_variants) ... ok
+test_M5_fake_agent_uses_declared_binding_paths (test_generalization.Generalization.test_M5_fake_agent_uses_declared_binding_paths) ... ok
+test_M5_new_agent_uses_structured_response_text_reference_and_variants (test_generalization.Generalization.test_M5_new_agent_uses_structured_response_text_reference_and_variants) ... ok
+test_M5_new_script_uses_input_file_and_variant_contract (test_generalization.Generalization.test_M5_new_script_uses_input_file_and_variant_contract) ... ok
+test_M5_registered_output_must_satisfy_contract (test_generalization.Generalization.test_M5_registered_output_must_satisfy_contract) ... ok
+test_M5_registration_is_outside_public_definition_and_pins_source (test_generalization.Generalization.test_M5_registration_is_outside_public_definition_and_pins_source) ... ok
+test_A13_watchdog_enforces_lease_without_control_plane (test_hardening.Hardening.test_A13_watchdog_enforces_lease_without_control_plane) ... ok
+test_A14_crashes_before_during_and_after_terminal_transaction (test_hardening.Hardening.test_A14_crashes_before_during_and_after_terminal_transaction) ... ok
+test_A20_bounded_and_mutated_models (test_hardening.Hardening.test_A20_bounded_and_mutated_models) ... ok
+test_early_signal_and_isolated_runs (test_hardening.Hardening.test_early_signal_and_isolated_runs) ... ok
+test_generated_event_histories (test_hardening.Hardening.test_generated_event_histories) ... ok
+test_http_origin_and_SSE_cursor (test_hardening.Hardening.test_http_origin_and_SSE_cursor) ... ok
+test_human_requires_recorded_signal (test_hardening.Hardening.test_human_requires_recorded_signal) ... ok
+test_injected_database_failure_rolls_back_blob_and_retries (test_hardening.Hardening.test_injected_database_failure_rolls_back_blob_and_retries) ... ok
+test_local_model_adapter_contract_with_stub_endpoint (test_hardening.Hardening.test_local_model_adapter_contract_with_stub_endpoint) ... ok
+test_port_properties_generated_with_reproducible_seed (test_hardening.Hardening.test_port_properties_generated_with_reproducible_seed) ... ok
+test_unconfirmed_cleanup_and_pinned_implementation (test_hardening.Hardening.test_unconfirmed_cleanup_and_pinned_implementation) ... ok
+test_A04_script_exit_and_capture (test_runtime.Lab.test_A04_script_exit_and_capture) ... ok
+test_A05_A06_artifact_evidence_materialization_integrity (test_runtime.Lab.test_A05_A06_artifact_evidence_materialization_integrity) ... ok
+test_A05_sections_inside_code_are_not_markdown_headings (test_runtime.Lab.test_A05_sections_inside_code_are_not_markdown_headings) ... ok
+test_A07_durable_human_role_and_duplicates (test_runtime.Lab.test_A07_durable_human_role_and_duplicates) ... ok
+test_A08_threshold_and_bad_inputs (test_runtime.Lab.test_A08_threshold_and_bad_inputs) ... ok
+test_A09_missing_output_postcondition (test_runtime.Lab.test_A09_missing_output_postcondition) ... ok
+test_A10_retry_then_rerun_and_exhaustion (test_runtime.Lab.test_A10_retry_then_rerun_and_exhaustion) ... ok
+test_A11_real_renewals_without_progress (test_runtime.Lab.test_A11_real_renewals_without_progress) ... ok
+test_A13_independent_watchdog_and_descendants (test_runtime.Lab.test_A13_independent_watchdog_and_descendants) ... ok
+test_A15_telemetry_loss_and_durable_cursor (test_runtime.Lab.test_A15_telemetry_loss_and_durable_cursor) ... ok
+test_A16_unknown_effect_reconciliation (test_runtime.Lab.test_A16_unknown_effect_reconciliation) ... ok
+test_A17_paths_symbols_and_sensitive_inputs (test_runtime.Lab.test_A17_paths_symbols_and_sensitive_inputs) ... ok
+test_A18_manifest (test_runtime.Lab.test_A18_manifest) ... ok
+test_A11_heartbeat_order_expiry_hard_deadline (test_runtime.Temporal.test_A11_heartbeat_order_expiry_hard_deadline) ... ok
+test_A11_progress_and_wait_deadlines (test_runtime.Temporal.test_A11_progress_and_wait_deadlines) ... ok
+test_A12_cancel_during_finalization (test_runtime.Temporal.test_A12_cancel_during_finalization) ... ok
+test_A14_A16_duplicate_and_stale_result (test_runtime.Temporal.test_A14_A16_duplicate_and_stale_result) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 18.553s
+
+OK
+A20 bounded reference: {"can_reach_a_terminal": 12169, "edges": 23055, "max_segments": 2, "permits": 1, "states": 12169, "terminal_markings": 5265, "time_buckets": 5}
+A20 shortest counterexample: {"violation": "commit without live validated authority", "trace": ["admit computation", "authorize", "cancel/revoke", "BUG accept revoked result"]}
+PASS A19 agent create/edit/validate/save/export/import/publish/run/reload · GENERATED
+PASS A19 script create/edit/validate/save/export/import/publish/run/reload · COMPLETED
+PASS A19 human create/edit/validate/save/export/import/publish/run/reload · REJECTED
+PASS A19 gate create/edit/validate/save/export/import/publish/run/reload · REJECTED
+PASS M5 Chromium registered inventory · VARIANCE · artifact preview
+PASS M5 Chromium registered transit · DIVERT · artifact preview
+PASS A06/A19 browser materialized the published descriptor in a separate Step · responsive viewport
+PASS A19 search/filter, fault injection, cancellation, artifact download, push updates · no browser exceptions
